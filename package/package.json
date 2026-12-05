@@ -7,7 +7,7 @@
   "canonical" : "http://fhir.org/templates/ihe.fhir.template",
   "base" : "fhir2.base.template",
   "dependencies" : {
-    "fhir2.base.template" : "current"
+    "fhir2.base.template" : "1.0.0"
   },
   "version" : "2.0.0"
 }
