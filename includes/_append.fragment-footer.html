@@ -1,5 +1,7 @@
-                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{site.data.fhir.canonical}}/history.html">Version History</a> |
-                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="https://profiles.ihe.net/GeneralIntro/ch-9.html"><img style="border-style: none;" alt="CC0" src="{{site.data.info.assets}}assets/images/cc-by.png" height="17"/></a> |
+{% comment %}The canonical comes from the IG: the link is only used if it is http or https, and is escaped (AUTHOR-RULES.md rule 14){% endcomment %}{% assign iheCanonical = site.data.fhir.canonical | append: "" | strip %}{% assign iheCanonicalScheme = iheCanonical | split: ":" | first | downcase %}{% if iheCanonical contains "://" %}{% if iheCanonicalScheme == "https" or iheCanonicalScheme == "http" %}
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{iheCanonical | escape}}/history.html">Version History</a> |
+{% endif %}{% endif %}
+                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="https://profiles.ihe.net/GeneralIntro/ch-9.html"><img style="border-style: none;" alt="CC0" src="{{site.data.info.assets | escape}}assets/images/cc-by.png" height="17"/></a> |
                 <!-- <a style="color: var(--footer-hyperlink-text-color)" href="searchform.html">Search</a> | -->
                  <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://www.ihe.net/resources/public_comment/">Propose a change<img alt="external" style="vertical-align: baseline" src="external.png"/></a>
-                 <script type="text/javascript" src=".assets/js/google-analytics.js"> </script>
+                 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/google-analytics.js"> </script>
